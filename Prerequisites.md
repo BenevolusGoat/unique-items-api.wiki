@@ -5,7 +5,7 @@ It's highly recommended to follow the following presets before writing code for 
 
 ***
 
-## Prerequisites
+## Registering things
 
 The API adds a global that you'll use to call all API functions, named "UniqueItemsAPI". Add a check to see that the global variable exists before proceeding with any code, or else your mod will error at that point.
 ```Lua

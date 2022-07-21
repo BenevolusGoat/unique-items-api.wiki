@@ -7,7 +7,7 @@ It's highly recommended to follow the following presets before writing code for 
 
 ## Registering things
 
-The API adds a global that you'll use to call all API functions, named "UniqueItemsAPI". Add a check to see that the global variable exists before proceeding with any code, or else your mod will error at that point.
+The API adds a global that you'll use to call all API functions, named "UniqueItemsAPI". Add a check to see that the global variable exists before proceeding with any code, or else your mod will error at that point. All functions that are mentioned in further pages are to be prefixed with "UniqueItemsAPI." to be called upon correctly.
 ```Lua
 if UniqueItemsAPI then
     --code

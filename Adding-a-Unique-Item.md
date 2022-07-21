@@ -1,10 +1,11 @@
-Adding a Unique Item is done through one function: UniqueItemsAPI.AddCharacterItem(). It accepts a single argument, a table, which should contain the following variables to be executed correctly. Anything marked with a star (*) is optional, but at least one is required.
+Adding a Unique Item is done through one function: UniqueItemsAPI.AddCharacterItem(). It accepts a single argument, a table, which should contain the following variables to be executed correctly. Anything marked with a star (*) is optional, but at least one is required, EXCEPT for the "Disabled" setting which is entirely optional.
 
 * PlayerType `number`: The PlayerType of the character
 * ItemID `CollectibleType`: Collectible ID of the item you want to give a unique sprite to for your character
 * *ItemSprite `string`: File path to your unique sprite
 * *CostumeSpritePath `string`: File path to an edited spritesheet of the item's costume
 * *NullCostume `number`: The ID of a null costume that is applied to your character if it has the item, and removed when it loses it.
+* *Disabled `boolean`: Choose whether your item should stay disabled by default or not. This will only be applied if there is no save data already made for your mod's Unique Item.
 
 Several examples of this in use. These aren't 100% practical and shouldn't be copied 1:1, these are simply to demonstrate how the function can be used:
 ```Lua

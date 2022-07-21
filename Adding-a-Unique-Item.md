@@ -60,7 +60,7 @@ local NO_COSTUME_MAP = {
     [PlayerType.PLAYER_KEEPER_B] = true
 }
 
-local yumHeartPath = "gfx_uniqueyumheart/
+local yumHeartPath = "gfx_uniqueyumheart/"
 
 for playerType = 0, PlayerType.NUM_PLAYER_TYPES - 1 do
     UniqueItemsAPI.AddCharacterItem({

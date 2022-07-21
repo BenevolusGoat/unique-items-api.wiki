@@ -51,7 +51,7 @@ end
 ```
 This will loop through every PlayerType and attach the number inside your ItemSprite file path, so it auto-assigns the correct sprite. This method won't work for modded characters, of course, as their PlayerTypes are non-static, meaning its always changing depending on how many mods add a modded character.
 
-If you'd like to add specific character exceptions to your loop, a great way of doing so is a Map (using unique keys on a table to help correspond an integer or string to a value) and a Ternary Operator (basically an if statement but directly when you assign something to a variable).
+If you'd like to add specific character exceptions to your loop, a great way of doing so is a Map (using unique keys on a table to help correspond an integer or string to a value) and a Ternary Operator (an if statement but directly when you assign something to a variable).
 ```Lua
 local NO_COSTUME_MAP = {
     [PlayerType.PLAYER_FORGOTTEN] = true,

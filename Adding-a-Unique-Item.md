@@ -27,7 +27,7 @@ UniqueItemsAPI.AddCharacterItem({
     ItemSprite = "gfx_cryingemojisadonion/MyCharacter_SadOnion.png"
 })
 
-UniqueItemsAPI.AddChaacterItem({
+UniqueItemsAPI.AddCharacterItem({
     PlayerType.PLAYER_EDEN,
     ItemID = CollectibleType.COLLECTIBLE_3_DOLLAR_BILL,
     CostumeSpritePath = "gfx_edenisgay/costume_gaypeople.png"
@@ -60,11 +60,13 @@ local NO_COSTUME_MAP = {
     [PlayerType.PLAYER_KEEPER_B] = true
 }
 
+local yumHeartPath = "gfx_uniqueyumheart/
+
 for playerType = 0, PlayerType.NUM_PLAYER_TYPES - 1 do
     UniqueItemsAPI.AddCharacterItem({
         PlayerType = playerType,
         ItemID = CollectibleType.COLLECTIBLE_YUM_HEART,
-        ItemSprite = yumHeartPath .. playerType .. ".png"
-        CostumeSpritePath = NO_COSTUME_MAP[playerType] and nil or yumHeartPath .. "
+        ItemSprite = yumHeartPath .. "collectibles_yumheart_" .. playerType .. ".png",
+        CostumeSpritePath = NO_COSTUME_MAP[playerType] and nil or yumHeartPath .. "costumes/costume_yumheart_" .. playerType .. ".png"
     })
 end

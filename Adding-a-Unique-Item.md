@@ -6,7 +6,7 @@ Adding a Unique Item is done through one function: UniqueItemsAPI.AddCharacterIt
 * *CostumeSpritePath `string`: File path to an edited spritesheet of the item's costume
 * *NullCostume `number`: The ID of a null costume that is applied to your character if it has the item, and removed when it loses it.
 
-Several examples of this in use. These aren't 100% practical and shouldn't be copied 1:1, these are simply to demonstrate how to use the function:
+Several examples of this in use. These aren't 100% practical and shouldn't be copied 1:1, these are simply to demonstrate how the function can be used:
 ```Lua
 UniqueItemsAPI.AddCharacterItem({
     PlayerType = PlayerType.PLAYER_ISAAC,

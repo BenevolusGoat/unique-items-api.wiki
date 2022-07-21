@@ -1,0 +1,44 @@
+Adding a Unique Item is done through one function: UniqueItemsAPI.AddCharacterItem(). It accepts a single argument, a table, which should contain the following variables to be executed correctly. Anything marked with a star (*) is optional, but at least one is required.
+
+* PlayerType `number`: The PlayerType of the character
+* ItemID `CollectibleType`: Collectible ID of the item you want to give a unique sprite to for your character
+* *ItemSprite `string`: File path to your unique sprite
+* *CostumeSpritePath `string`: File path to an edited spritesheet of the item's costume
+* *NullCostume `number`: The ID of a null costume that is applied to your character if it has the item, and removed when it loses it.
+
+Several examples of this in use. These aren't 100% practical and shouldn't be copied 1:1, these are simply to demonstrate how to use the function:
+```Lua
+UniqueItemsAPI.AddCharacterItem({
+    PlayerType = PlayerType.PLAYER_ISAAC,
+    ItemID = CollectibleType.COLLECTIBLE_MR_DOLLY,
+    ItemSprite = "gfx_myuniquedollys/0_MrDolly.png",
+    CostumeSpritePath = "gfx/myuniquedollys/costume/0_MrDolly.png",
+    NullCostume = Isaac.GetCostumeIdByPath("gfx/myuniquedollys/costume/gaming_headgear.anm2")
+})
+
+UniqueItemsAPI.AddCharacterItem({
+    PlayerType = Isaac.GetPlayerTypeByName("My Character", false),
+    ItemID = CollectibleType.COLLECTIBLE_SAD_ONION,
+    ItemSprite = "gfx_cryingemojisadonion/MyCharacter_SadOnion.png"
+})
+
+UniqueItemsAPI.AddChaacterItem({
+    PlayerType.PLAYER_EDEN,
+    ItemID = CollectibleType.COLLECTIBLE_3_DOLLAR_BILL,
+    CostumeSpritePath = "gfx_edenisgay/costume_gaypeople.png"
+})
+```
+
+For an example of your typical Unique Item mod that adds a sprite for every character, the following is a nice example of efficient code for this:
+```Lua
+local yumHeartPath = "gfx_uniqueyumheart/collectibles_yumheart_"
+
+for playerType = 0, PlayerType.NUM_PLAYER_TYPES - 1 do
+    UniqueItemsAPI.AddCharacterItem({
+        PlayerType = playerType,
+        ItemID = CollectibleType.COLLECTIBLE_YUM_HEART,
+        ItemSprite = yumHeartPath .. playerType .. ".png"
+    })
+end
+```
+This will loop through every PlayerType and attach the number inside your ItemSprite file path, so it auto-assigns the correct sprite. This method won't work for modded characters, of course, as their PlayerTypes are non-static, meaning its always changing depending on how many mods add a modded character.

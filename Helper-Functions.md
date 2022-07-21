@@ -1,7 +1,7 @@
 There are plenty of additional functions included in the API outside of modifiers. This page will list them all out.
 
 
-## GetObjectParams()
+## GetObjectParams
 
 Fetch the parameters of a Unique Object at any point
 

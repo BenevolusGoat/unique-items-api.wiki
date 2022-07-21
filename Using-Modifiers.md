@@ -4,7 +4,7 @@ Things get a little more tricky from here on, so bare with me as I do my best to
 Modifiers are great ways to interact with a Unique Object and change its properties for any reason you may have, especially if you plan on making multiple different sprites for the same character. The structure for modifiers here is built very similarly to how External Item Descriptions (EID) handles modifiers, and all three modifier functions accept the same three arguments. However, the most important piece of all these modifiers is a table containing the same parameters from when you called the respective AddCharacterItem/Familiar/Knife function. Let's call it the Unique Item/Familiar/Knife Parameters respectively. Below are extra parameters included with the other parameters. Anything marked with a star (*) may not always be available, and as such may return nil.
 
 **Additional Unique Object Parameters**
-* *Player `EntityPlayer`: The player that corresponds to the current Unique Object
+* *Player `EntityPlayer`: Player that corresponds to the current Unique Object
 * ModName `string`: Name of the mod that corresponds to the current Unique Object
 * Disabled `boolean`: Replaces "DisableOnFirstLoad", however will always return false
 
@@ -15,9 +15,9 @@ Modifiers are great ways to interact with a Unique Object and change its propert
 All three modifier functions share the same arguments. For the two arguments that are functions, create a local function that has one parameter. This will contain the table with your Unique Item/Familiar/Knife parameters to use for detection or manipulation of data.
 
 **UniqueItemsAPI.AddItemModifier, UniqueItemsAPI.AddFamiliarModifiers, UniqueItemsAPI.AddKnifeModifier**
-* Modifier Name `string`: The name of your modifier to differentiate it from other modifiers
-* Condition function `function`: The function to determine if the modifier should activate or not. Passes one variable; a table with the respective Unique Object Parameters. Return 'true' to activate your modifier callback.
-* Callback function `function`: The function to manipulate the Unique Object Parameters. Passes one variable; a table with the respective Unique Object Parameters. Return the object to save your modifications.
+* Modifier Name `string`: Name of your modifier to differentiate it from other modifiers
+* Condition function `function`: Function to determine if the modifier should activate or not. Passes one variable; a table with the respective Unique Object Parameters. Return 'true' to activate your modifier callback.
+* Callback function `function`: Function to manipulate the Unique Object Parameters. Passes one variable; a table with the respective Unique Object Parameters. Return the object to save your modifications.
 
 ***
 

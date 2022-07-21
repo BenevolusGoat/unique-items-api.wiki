@@ -6,7 +6,6 @@ Modifiers are great ways to interact with a Unique Object and change its propert
 **Additional Unique Object Parameters**
 * *Player `EntityPlayer`: Player that corresponds to the current Unique Object
 * ModName `string`: Name of the mod that corresponds to the current Unique Object
-* Disabled `boolean`: Replaces "DisableOnFirstLoad", however will always return false
 
 ***
 

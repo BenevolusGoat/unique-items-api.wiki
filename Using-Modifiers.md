@@ -42,3 +42,12 @@ end
 
 UniqueItemsAPI.AddItemModifier("THE DELETED Birthright Forms", IsMyDeleted, DeletedBirthrightForms)
 ```
+
+***
+
+## Removing Modifiers
+Removing a modifier is extremely simple. Use UniqueItemsAPI.RemoveItem/Familiar/KnifeModifier respectively, which accepts a single string argument. Input the name of your modifier to remove it.
+
+```Lua
+UniqueItemsAPI.RemoveItemModifier("THE DELETED Birthright Forms")
+```

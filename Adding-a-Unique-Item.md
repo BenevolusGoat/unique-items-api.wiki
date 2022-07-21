@@ -1,5 +1,5 @@
 ## Arguments
-Adding a Unique Item is done through one function: UniqueItemsAPI.AddCharacterItem(). It accepts a single argument, a table, which should contain the following variables to be executed correctly. Anything marked with a star (*) is optional, but at least one is required, EXCEPT for the "Disabled" setting which is entirely optional.
+Adding a Unique Item is done through one function: AddCharacterItem(). It accepts a single argument, a table, which should contain the following variables to be executed correctly. Anything marked with a star (*) is optional, but at least one is required, EXCEPT for the "Disabled" setting which is entirely optional.
 
 * PlayerType `number`: The PlayerType of the character
 * ItemID `number`: Collectible ID of the item you want to give a unique sprite to for your character

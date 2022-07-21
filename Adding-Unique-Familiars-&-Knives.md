@@ -67,9 +67,7 @@ local KnifeVariant = {
 UniqueItemsAPI.AddCharacterKnife({
     PlayerType = PlayerType.PLAYER_EVE,
     KnifeVariant = KnifeVariant.MOMS_KNIFE,
-    FamiliarSprites = {
-        [0] = "gfx_hotknife/thousanddegreeknife.png",
-    }
+    FamiliarSprites = "gfx_hotknife/thousanddegreeknife.anm2"
 })
 
 UniqueItemsAPI.AddCharacterKnife({

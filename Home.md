@@ -5,8 +5,8 @@ This wiki will guide you through the basics of creating your own "Unique Item" m
 * [API Overview](https://github.com/SonioExpert46/unique-items-api/wiki/API-Overview)
 * [Prerequisites](https://github.com/SonioExpert46/unique-items-api/wiki/Prerequisites)
 * [Adding a Unique Item](https://github.com/SonioExpert46/unique-items-api/wiki/Adding-a-Unique-Item)
-* [Adding Unique Familiars/Knives](https://github.com/SonioExpert46/unique-items-api/wiki/Adding-Unique-Familiars-Knives)
+* [Adding Unique Familiars & Knives](https://github.com/SonioExpert46/unique-items-api/wiki/Adding-Unique-Familiars-&-Knives)
 * [Using Modifiers](https://github.com/SonioExpert46/unique-items-api/wiki/Using-Modifiers)
-* Other functions
+* [Helper Functions]()
 
-* Reference Guide
+* [Reference Guide]()

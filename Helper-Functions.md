@@ -55,7 +55,7 @@ A simple function to fetch the mod being used by the current Unique Object
 
 Disable/Enable a character from using their Unique Object. Does not affect the current setting in Mod Config Menu, and as such this feature only lasts the current play session.
 
-**UniqueItemsAPI.ToggleCharacterItem - 3 Arguments=**
+**UniqueItemsAPI.ToggleCharacterItem - 3 Arguments**
 * ItemID `number`: Collectible ID of an item
 * PlayerType `number`: PlayerType of a character
 * Toggle `boolean`: Set to false to disallow the character from using their Unique Object. Set to true to return to normal settings.

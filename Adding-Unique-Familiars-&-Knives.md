@@ -17,6 +17,9 @@ Unique Familiars and Knives share the same setup with one another, but are diffe
   * An indexed table (the keys of the table should be numbers) of strings. The strings should be filepaths to a spritesheet, and the indexed numbers represent the layer of the knife's .anm2 file that the spritesheet will replace.
   * A string that is a filepath to a custom .anm2 file that will replace the knife's .anm2 file
 * *DisabledOnFirstLoad `boolean`: Choose whether the familiar should start disabled or not when first saved into the API
+* SwordProjectile `table`: Special table used for Spirit Sword or Tech Sword's projectiles. Has two parameters.
+  * Beam `string`: Filepath to either a .png or .anm2. Replaces the spritesheet with a .png or loads an .anm2 file for the sword's beam projectile. Png must use a Spirit Sword spritesheet. 
+  * Splash `string`: Filepath to either a .png or .anm2. Replaces the spritesheet with a .png or loads an .anm2 file for the sword's "splash" when the beam projectile hits something. Png must use a Spirit Sword spritesheet. 
 
 ***
 
@@ -62,12 +65,24 @@ local KnifeVariant = {
 }
 
 UniqueItemsAPI.AddCharacterKnife({
+    PlayerType = PlayerType.PLAYER_EVE,
+    KnifeVariant = KnifeVariant.MOMS_KNIFE,
+    FamiliarSprites = {
+        [0] = "gfx_hotknife/thousanddegreeknife.png",
+    }
+})
+
+UniqueItemsAPI.AddCharacterKnife({
     PlayerType = PlayerType.PLAYER_CAIN,
     KnifeVariant = KnifeVariant.SPIRIT_SWORD,
     FamiliarSprites = {
         [0] = "gfx_buttersword/notgold_spiritsword.png",
         [1] = "gfx_buttersword/notgold_spiritsword.png",
         [2] = "gfx_buttersword/notgold_spiritsword.png"
+    }
+    SwordProjectile = {
+        Beam = "gfx_buttersword/rotating_butter.anm2",
+        Splash = "gfx_buttersword/notgold_spiritsword.png"
     }
 })
 ```

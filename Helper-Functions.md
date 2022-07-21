@@ -30,21 +30,21 @@ Fetch the parameters of a Unique Object at any point
 
 A simple function to fetch the mod being used by the current Unique Object
 
-**UniqueItemsAPI.GetCurrentItemMod - 2 Arguments, 1 Returned Variable**
+**UniqueItemsAPI.GetCurrentItemMod - 2 Arguments, 1 Return**
 * ItemID `number`: Collectible ID of an item
 * PlayerType `number`: PlayerType of a character
 * Return variable: ModName `string`: Name of the currently used mod
 
 ***
 
-**UniqueItemsAPI.GetCurrentFamiliarMod - 2 Arguments, 1 Returned Variable**
+**UniqueItemsAPI.GetCurrentFamiliarMod - 2 Arguments, 1 Return**
 * FamiliarVariant `number`: Variant of a vanilla familiar
 * PlayerType `number`: PlayerType of a character
 * Return variable: ModName `string`: Name of the currently used mod
 
 ***
 
-**UniqueItemsAPI.GetCurrentKnifeMod - 2 Arguments, 1 Returned Variable**
+**UniqueItemsAPI.GetCurrentKnifeMod - 2 Arguments, 1 Return**
 * KnifeVariant `number`: Variant of a vanilla knife
 * PlayerType `number`: PlayerType of a character
 * Return variable: ModName `string`: Name of the currently used mod

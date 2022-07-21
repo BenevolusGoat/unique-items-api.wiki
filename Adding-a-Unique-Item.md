@@ -6,7 +6,7 @@ Adding a Unique Item is done through one function: UniqueItemsAPI.AddCharacterIt
 * *ItemSprite `string`: File path to your unique sprite
 * *CostumeSpritePath `string`: File path to an edited spritesheet of the item's costume
 * *NullCostume `number`: The ID of a null costume that is applied to your character if it has the item, and removed when it loses it.
-* *Disabled `boolean`: Choose whether your item should stay disabled by default or not. This will only be applied if there is no save data already made for your mod's Unique Item.
+* *DisabledOnFirstLoad `boolean`: Choose whether your item should stay disabled by default or not. This will only be applied if there is no save data already made for your mod's Unique Item. This is namely useful for character mods to add Unique Items of their own but don't want them a part of the character's experience
 
 ***
 

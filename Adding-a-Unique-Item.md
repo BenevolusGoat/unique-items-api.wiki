@@ -11,7 +11,6 @@ Adding a Unique Item is done through one function: UniqueItemsAPI.AddCharacterIt
 ***
 
 ## Examples
-
 Several examples of this in use. These aren't 100% practical and shouldn't be copied 1:1, these are simply to demonstrate how the function can be used:
 ```Lua
 UniqueItemsAPI.AddCharacterItem({
@@ -51,3 +50,21 @@ for playerType = 0, PlayerType.NUM_PLAYER_TYPES - 1 do
 end
 ```
 This will loop through every PlayerType and attach the number inside your ItemSprite file path, so it auto-assigns the correct sprite. This method won't work for modded characters, of course, as their PlayerTypes are non-static, meaning its always changing depending on how many mods add a modded character.
+
+If you'd like to add specific character exceptions to your loop, a great way of doing so is a Map and a Ternary Operator (basically an if statement but directly when you assign something to a variable).
+```Lua
+local NO_COSTUME_MAP = {
+    [PlayerType.PLAYER_FORGOTTEN] = true,
+    [PlayerType.PLAYER_KEEPER] = true,
+    [PlayerType.PLAYER_FORGOTTEN_B] = true,
+    [PlayerType.PLAYER_KEEPER_B] = true
+}
+
+for playerType = 0, PlayerType.NUM_PLAYER_TYPES - 1 do
+    UniqueItemsAPI.AddCharacterItem({
+        PlayerType = playerType,
+        ItemID = CollectibleType.COLLECTIBLE_YUM_HEART,
+        ItemSprite = yumHeartPath .. playerType .. ".png"
+        CostumeSpritePath = NO_COSTUME_MAP[playerType] and nil or yumHeartPath .. "
+    })
+end

@@ -3,26 +3,28 @@ There are plenty of additional functions included in the API outside of modifier
 
 ## GetObjectParams
 
-Fetch the parameters of a Unique Object at any point
+Fetch the parameters of a Unique Object at any point. Will return nil if the PlayerType provided is a non-registered modded character.
 
-**UniqueItemsAPI.GetItemParams - 3 Arguments**
+**UniqueItemsAPI.GetItemParams - 3 Arguments, 1 Return**
 * ItemID `number`: Collectible ID of an item
 * Player `PlayerType` | `EntityPlayer`: Either the PlayerType of a character or an EntityPlayer. The only difference this makes is whether or not EntityPlayer is passed into the Modifier functions via the Player parameter. PlayerType is automatically extracted from the player if EntityPlayer is given.
 * noModifier `boolean`: Set to true to skip any modifiers that would affect the Unique Object.
-
+* Return variable: Params `UniqueItemParams`
 ***
 
-**UniqueFamiliarAPI.GetFamiliarParams - 3 Arguments**
+**UniqueFamiliarAPI.GetFamiliarParams - 3 Arguments, 1 Return**
 * FamiliarVariant `number`: Variant of a vanilla familiar
 * Familiar `EntityFamiliar` | `PlayerType` | `EntityPlayer`: Either the PlayerType of a character, an EntityPlayer, or EntityFamiliar. The only difference this makes is whether or not EntityPlayer is passed into the Modifier functions via the Player parameter. PlayerType is automatically extracted from the player if EntityPlayer or EntityFamiliar is given.
 * noModifier `boolean`: Set to true to skip any modifiers that would affect the Unique Object.
+* Return variable: Params `UniqueFamiliarParams`
 
 ***
 
-**UniqueItemsAPI.GetKnifeParams - 3 Arguments**
+**UniqueItemsAPI.GetKnifeParams - 3 Arguments, 1 Return**
 * KnifeVariant `number`: Variant of a vanilla knife
 * Familiar `EntityFamiliar` | `PlayerType` | `EntityPlayer`: Either the PlayerType of a character, an EntityPlayer, or EntityFamiliar. The only difference this makes is whether or not EntityPlayer is passed into the Modifier functions via the Player parameter. PlayerType is automatically extracted from the player if EntityPlayer or EntityFamiliar is given.
 * noModifier `boolean`: Set to true to skip any modifiers that would affect the Unique Object.
+* Return variable: Params `UniqueKnifeParams`
 
 ***
 

@@ -1,0 +1,1 @@
+This page **WILL** contain all the function in a much more condensed and easily accessible manner, rather than scrolling through the other pages. But uh...too tired rn, enjoy what there is of the wiki at the moment.

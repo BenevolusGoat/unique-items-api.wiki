@@ -1,5 +1,3 @@
-(Currently being updated for v1.2, bare with me!)
-
 This wiki will guide you through the basics of creating your own "Unique Item" mod by explaining the capabilities of this API. Read below for everything you'd need to know. If this is your first time seeing this page, it's recommended to read them in order from top to bottom.
 
 * [API Overview](https://github.com/SonioExpert46/unique-items-api/wiki/API-Overview)

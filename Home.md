@@ -6,5 +6,5 @@ This wiki will guide you through the basics of creating your own "Unique Item" m
 * [Prerequisites](https://github.com/SonioExpert46/unique-items-api/wiki/Prerequisites)
 * [Adding a Unique Object](https://github.com/SonioExpert46/unique-items-api/wiki/Adding-a-Unique-Object)
 * [Using Modifiers](https://github.com/SonioExpert46/unique-items-api/wiki/Using-Modifiers)
-* [Helper Functions](https://github.com/SonioExpert46/unique-items-api/wiki/Helper-Functions)
+* [API Functions](https://github.com/SonioExpert46/unique-items-api/wiki/API-Functions)
 * [Reference Guide](https://github.com/SonioExpert46/unique-items-api/wiki/Reference-Guide)

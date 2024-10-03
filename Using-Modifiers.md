@@ -1,52 +1,43 @@
-Things get a little more tricky from here on, so bare with me as I do my best to explain this all in a way to understand it.
+With modifiers, you can further adjust sprites based on any conditions of your choosing.
 
-## Arguments
-Modifiers are great ways to interact with a Unique Object and change its properties for any reason you may have, especially if you plan on making multiple different sprites for the same character. The structure for modifiers here is built very similarly to how External Item Descriptions (EID) handles modifiers, and all three modifier functions accept the same three arguments. However, the most important piece of all these modifiers is a table containing the same parameters from when you called the respective AddCharacterItem/Familiar/Knife function. Let's call it the Unique Item/Familiar/Knife Parameters respectively. Below are extra parameters included with the other parameters. Anything marked with a star (*) may not always be available, and as such may return nil.
+*** 
 
-**Additional Unique Object Parameters**
-* *Player `EntityPlayer`: Player that corresponds to the current Unique Object
-* ModName `string`: Name of the mod that corresponds to the current Unique Object
+Modifiers are great ways to update a Unique Object for any reason you may have, notably if you plan on making multiple different sprites for the same character. The structure for modifiers here is built very similarly to how External Item Descriptions (EID) handles modifiers.
 
-***
+## UniqueItemsAPI.AssignObjectModifier(`string` modifierName, `function` condition, `function` callback, `UniqueObjectType` objectType)
 
-## Creating your Modifier
+Assigns a modifier to the specified object group. For both functions, they have a single argument `params` that contain all the same params you may have assigned in AssignUniqueObject in addition to two more:
+- Player `EntityPlayer`: The player that is being used for the current Unique Object.
+- ModName `string`: Name of the mod/pack that is being used for the current Unique Object.
 
-All three modifier functions share the same arguments. For the two arguments that are functions, create a local function that has one parameter. This will contain the table with your Unique Item/Familiar/Knife parameters to use for detection or manipulation of data.
+- `modifierName`: Name of your modifier, used as an identifier.
+- `condition`: Function for containing whatever conditions you wish. Return true in order to activate your `callback` function.
+- `callback`: Is called whenever `condition` returns true. Return the `params` table when you're finished modifying it.
+- `objectType`: Follows the `UniqueItemsAPI.ObjectType` enum.
 
-**UniqueItemsAPI.AddItemModifier, UniqueItemsAPI.AddFamiliarModifiers, UniqueItemsAPI.AddKnifeModifier**
-* Modifier Name `string`: Name of your modifier to differentiate it from other modifiers
-* Condition function `function`: Function to determine if the modifier should activate or not. Passes one variable; a table with the respective Unique Object Parameters. Return 'true' to activate your modifier callback.
-* Callback function `function`: Function to manipulate the Unique Object Parameters. Passes one variable; a table with the respective Unique Object Parameters. Return the object to save your modifications.
+## UniqueItemsAPI.RemoveObjectModifier(`string` modifierName,  `UniqueObjectType` objectType)
+
+For removing modifiers by name.
+
+- `modifierName`: Name of the modifier to remove.
+- `objectType`: Follows the `UniqueItemsAPI.ObjectType` enum.
 
 ***
 
 ## Example
-This may be a little tough to follow, so here's an example of it in use.
 
 ```Lua
---Returning any variable will stop the rest of the function from running, so a "return false" can be placed at the bottom if it hasn't already returned "true"
+-- The only thing the code checks for is if "true" is returned. Anything else returned will result in the condition failing.
 local function IsMyDeleted(itemParams)
-    if itemParams.ModName == "Gouchnox's Birthrights"
-    and itemParams.PlayerType == Isaac.GetPlayerTypeByName("Deleted", false)
-    and itemParams.ItemID == CollectibleType.COLLECTIBLE_BIRTHRIGHT then
-        return true
-    end
-    return false
+    return theDeletedMode ~= nil
+        and itemParams.PlayerType == Isaac.GetPlayerTypeByName("Deleted", false)
+        and itemParams.ObjectID == CollectibleType.COLLECTIBLE_BIRTHRIGHT
 end
 
-local function DeletedBirthrightForms(itemParams)
-    itemParams.ItemSprite = string.gsub(itemParams.ItemSprite, "birthright.png", "birthright_" .. theDeletedMode .. ".png")
+local function DeletedBirthrightForms(params)
+    params.SpritePath = {string.gsub(params.SpritePath[1], "birthright.png", "birthright_" .. theDeletedMode .. ".png")}
     return itemParams
 end
 
-UniqueItemsAPI.AddItemModifier("THE DELETED Birthright Forms", IsMyDeleted, DeletedBirthrightForms)
-```
-
-***
-
-## Removing Modifiers
-Removing a modifier is extremely simple. Use UniqueItemsAPI.RemoveItem/Familiar/KnifeModifier respectively, which accepts a single string argument. Input the name of your modifier to remove it.
-
-```Lua
-UniqueItemsAPI.RemoveItemModifier("THE DELETED Birthright Forms")
+UniqueItemsAPI.AddObjectModifier("THE DELETED Birthright Forms", IsMyDeleted, DeletedBirthrightForms, UniqueItemsAPI.ObjectType.COLLECTIBLE)
 ```

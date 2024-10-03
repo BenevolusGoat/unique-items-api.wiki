@@ -8,7 +8,7 @@ Modifiers are great ways to update a Unique Object for any reason you may have, 
 
 ### UniqueItemsAPI.AssignObjectModifier(`string` modifierName, `function` condition, `function` callback, `UniqueObjectType` objectType)
 
-Assigns a modifier to the specified object group. For both functions, they have a single argument `params` that contain all the same params you may have assigned in AssignUniqueObject in addition to two more:
+Assigns a modifier to the specified object group. For both functions, they have a single argument `params` that contain all the same params you may have assigned in AssignUniqueObject in addition to three more:
 
 ### UniqueObjectParams additions
 - Player `EntityPlayer`: The player that is being used for the current Unique Object.

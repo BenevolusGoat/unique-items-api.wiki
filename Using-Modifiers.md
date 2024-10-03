@@ -11,7 +11,7 @@ Modifiers are great ways to update a Unique Object for any reason you may have, 
 Assigns a modifier to the specified object group. For both functions, they have a single argument `params` that contain all the same params you may have assigned in AssignUniqueObject in addition to two more:
 - Player `EntityPlayer`: The player that is being used for the current Unique Object.
 - ModName `string`: Name of the mod/pack that is being used for the current Unique Object.
-# 
+### 
 - `modifierName`: Name of your modifier, used as an identifier.
 - `condition`: Function for containing whatever conditions you wish. Return true in order to activate your `callback` function.
 - `callback`: Is called whenever `condition` returns true. Return the `params` table when you're finished modifying it.

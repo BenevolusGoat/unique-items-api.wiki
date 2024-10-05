@@ -13,6 +13,7 @@ Assigns a modifier to the specified object group. For both functions, they have 
 ### UniqueObjectParams additions
 - Player `EntityPlayer`: The player that is being used for the current Unique Object.
 - ModName `string`: Name of the mod/pack that is being used for the current Unique Object.
+- ObjectEntity `Entity` The entity being used for the unique sprite. This can be a collectible, knife, familiar, player, or tear (for Spirit Sword)
 
 ### Function arguments
 - `modifierName`: Name of your modifier, used as an identifier.

@@ -29,6 +29,7 @@ Adding a Unique Object is done through the following function:
   - DisabledByDefault `boolean`: Choose whether the object should start disabled or not when first saved into the API. This will only be applied if there is no save data already made for your mod's Unique Item.
   - CostumeSpritePath `string`: **(Collectibles only).** File path to an edited spritesheet of the item's costume. This can only work for single-layer costumes as the only available method of replacing costume sprites is bugged to replace all layers, regardless of specification.
   - SwordProjectile `table`: **(Spirit Sword only)**. Table to contain any of two variables: Beam or Splash. Both should hold file paths to either png or anm2 files (API will automatically detect which one the string ends in). Beam will replace the sprite of the beam that is shot forward, Splash replacing the tear splash of the beam.
+  - GlobalMod `boolean`: If set to true, do not specify PlayerType. This will apply your Unique Object to every available/registered character.
 - `objectType`: To specify whether this is for a Collectible, Familiar, or Knife, use the enum `UniqueItemsAPI.ObjectType` followed by `.COLLECTIBLE`, `.FAMILIAR`, or `.KNIFE`.
 ***
 

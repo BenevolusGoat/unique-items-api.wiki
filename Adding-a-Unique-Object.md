@@ -16,7 +16,7 @@ For registering modded characters. Treat this as you would with Isaac.GetPlayerT
 - `displayName`: Optional. Will be the name that is displayed in Mod Config Menu for this character
 
 ## Adding a Unique Object
-Adding a Unique Object is done through the following function:
+Adding a Unique Object is done through a function and a callback:
 
 ### UniqueItemsAPI.AssignUniqueObject(`table` params, `UniqueObjectType` objectType)
 
@@ -32,6 +32,10 @@ Adding a Unique Object is done through the following function:
   - GlobalMod `boolean`: If set to true, do not specify PlayerType. This will apply your Unique Object to every available/registered character.
 - `objectType`: To specify whether this is for a Collectible, Familiar, or Knife, use the enum `UniqueItemsAPI.ObjectType` followed by `.COLLECTIBLE`, `.FAMILIAR`, or `.KNIFE`.
 ***
+
+### UniqueItemsAPI.Callbacks.LOAD_UNIQUE_ITEMS - function(): void
+
+This callback does not have any arguments or do anything if given a return value. The purpose of this is to allow mod data to be maintained upon using the luamod command. It runs when save data for the mod is loaded, and only once, unless the api mod itself is luamodded. You can either put your code in this callback or in the scope of the lua file, either works fine.
 
 ## Examples
 Below are several examples of using the API properly.

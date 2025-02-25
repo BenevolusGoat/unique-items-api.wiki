@@ -1,9 +1,10 @@
 Unique Items API does nothing on its own, it must be installed alongside other mods that use what the API provides in order for anything to happen. This API provides modders the tools to easily create "Unique Item" mods as seen on the workshop in various forms, having the sprite of something change based on the character you're playing as. The most popular example of this is the mod "Unique Birthrights", respriting the Birthright collectible to hint at what the item does for the character of the first player only.
 
-The Unique Items API currently provides three different types of objects that can be made "Unique":
+The Unique Items API currently provides four different types of objects that can be made "Unique":
 * Collectibles (When on pedestals or when held above a character when collecting it)
 * Familiars 
 * Knives (Mom's Knife, Bone Club, Spirit Sword, etc, essentially all melee weapons).
+* Effects (A bunch of miscellaneous stuff. Any effects related to an item, you'd probably want to link to an item)
 
 To refer at all types at once, they will be referred to as "Unique Objects" from here on and in further pages.
 
